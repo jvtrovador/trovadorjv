@@ -1,0 +1,3 @@
+# Configuração da Netlify: o site não tem etapa de build, publica a pasta como está
+[build]
+  publish = "."

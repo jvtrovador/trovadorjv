@@ -1,0 +1,520 @@
+<!doctype html>
+<!--
+  ====================================================================
+  NEM TUDO SÃO GIRASSÓIS · J. V. Ramos (@trovadorjv)
+  Site one-page, estático, arquivo único.
+
+  COMPATÍVEL COM ASTRO:
+  - Funciona aberto direto no navegador (index.html).
+  - Arquivos: index.html + styles.css + theme-init.js + script.js
+    (mantenha os quatro na mesma pasta).
+  - Para usar no Astro: index.html → src/pages/index.astro e os
+    arquivos .css/.js → pasta public/. Os scripts têm is:inline,
+    então o Astro os serve como estão.
+  ====================================================================
+-->
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nem Tudo São Girassóis · J. V. Ramos</title>
+  <meta name="description" content="Nem Tudo São Girassóis – Confissões Poéticas de um Trovador: poemas e micropoemas de J. V. Ramos, organizados pelas estações do ano. Pré-venda pela Editora Flyve.">
+  <meta name="author" content="J. V. Ramos">
+  <!-- TODO: trocar pelo domínio final -->
+  <link rel="canonical" href="https://trovadorjv.com.br/">
+
+  <!-- Open Graph / redes -->
+  <meta property="og:type" content="book">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="J. V. Ramos">
+  <meta property="og:title" content="Nem Tudo São Girassóis – Confissões Poéticas de um Trovador">
+  <meta property="og:description" content="Poemas e micropoemas de um trovador autista, organizados pelas estações do ano. Editora Flyve.">
+  <meta property="og:url" content="https://trovadorjv.com.br/">
+  <!-- TODO: imagem de compartilhamento 1200x630 (capa do livro) -->
+  <meta property="og:image" content="https://trovadorjv.com.br/img/og-capa.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@trovadorjv">
+  <meta name="twitter:title" content="Nem Tudo São Girassóis · J. V. Ramos">
+  <meta name="twitter:description" content="Poemas e micropoemas organizados pelas estações do ano. Pré-venda em 7/12.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Capa e contracapa do livro Nem Tudo São Girassóis, de J. V. Ramos">
+  <meta name="twitter:image" content="https://trovadorjv.com.br/img/og-capa.jpg">
+
+  <!-- theme-color = --color-night (meta não lê variável CSS) -->
+  <meta name="theme-color" content="#151B22" id="meta-theme">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌻</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tema antes da pintura: evita "piscar" (precisa ficar no <head>, sem defer) -->
+  <script is:inline src="theme-init.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="starfield" id="starfield" aria-hidden="true"></div>
+
+<!-- Sprites reutilizáveis (ícones e ornamentos) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sunflower" viewBox="0 0 24 24">
+      <g fill="var(--accent)">
+        <ellipse cx="12" cy="4.2" rx="2" ry="3.4"/><ellipse cx="12" cy="19.8" rx="2" ry="3.4"/>
+        <ellipse cx="4.2" cy="12" rx="3.4" ry="2"/><ellipse cx="19.8" cy="12" rx="3.4" ry="2"/>
+        <ellipse cx="6.5" cy="6.5" rx="2" ry="3.2" transform="rotate(-45 6.5 6.5)"/>
+        <ellipse cx="17.5" cy="17.5" rx="2" ry="3.2" transform="rotate(-45 17.5 17.5)"/>
+        <ellipse cx="17.5" cy="6.5" rx="2" ry="3.2" transform="rotate(45 17.5 6.5)"/>
+        <ellipse cx="6.5" cy="17.5" rx="2" ry="3.2" transform="rotate(45 6.5 17.5)"/>
+      </g>
+      <circle cx="12" cy="12" r="4" fill="var(--color-brown)"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.4 5 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-substack" viewBox="0 0 24 24"><g fill="currentColor"><rect x="5" y="3.5" width="14" height="2"/><rect x="5" y="7.5" width="14" height="2"/><path d="M5 11.5h14V21l-7-4-7 4z"/></g></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h3V4.5h-3c-2.5 0-4 1.6-4 4V11H7.5v3.5H10V21h3.5v-6.5H16.5l.5-3.5h-3.5V8.8c0-.5.3-.8.5-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 140 14"><path d="M2 8c14-5 26 3 40-1s24-4 38 0 30 3 58-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8 11c18-3 40 1 62-1" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".6"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================================================================
+     HEADER
+     ================================================================ -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="J. V. Ramos, voltar ao início">
+      <svg aria-hidden="true"><use href="#i-sunflower"/></svg>J. V. Ramos
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <ul class="nav-list">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-tools">
+      <!-- TODO: link real do Instagram -->
+      <a class="icon-btn hide-sm" href="#" aria-label="Instagram de J. V. Ramos (@trovadorjv)"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Alternar tema claro e escuro">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sunflower"/></svg>
+      </button>
+      <a class="btn btn--primary btn--small" data-buy href="#">Comprar</a>
+      <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+<!-- ================================================================
+     1. INÍCIO (hero)
+     ================================================================ -->
+<section class="hero" id="inicio" aria-labelledby="titulo-livro">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="titulo-livro">Nem tudo são <span class="em">girassóis</span></h1>
+        <p class="hero-sub">Confissões poéticas de um trovador</p>
+        <p class="hero-byline">J. V. Ramos · poemas e micropoemas</p>
+        <ul class="seals" aria-label="Destaques do livro">
+          <li>Autor autista</li>
+          <li>Poesia e micropoemas</li>
+          <li>Estações do ano</li>
+          <li>Classificação +14</li>
+        </ul>
+        <p class="hero-lead">Poemas escritos à noite, entre o capim e as estrelas, na voz de um poeta autista e do seu alter ego, o Palhaço Cara de Raio. A melancolia ganha nome e a esperança aparece como ela é: pequena, teimosa e amarela.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#produtos">Conhecer o livro</a>
+          <a class="btn btn--ghost" href="#portfolio">Ler trechos</a>
+        </div>
+
+        <div class="countdown" data-countdown>
+          <p class="countdown-label">Pré-venda pela Editora Flyve em 7 de dezembro</p>
+          <div class="countdown-grid" role="timer" aria-live="off">
+            <div class="cd-unit"><b data-d>00</b><span>dias</span></div>
+            <div class="cd-unit"><b data-h>00</b><span>horas</span></div>
+            <div class="cd-unit"><b data-m>00</b><span>min</span></div>
+            <div class="cd-unit"><b data-s>00</b><span>seg</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- O livro em pé sobre o capim da capa, com o halo do girassol -->
+      <div class="hero-art">
+        <img class="hero-book" src="img/livro-hero.webp" width="900" height="1644" fetchpriority="high" decoding="async"
+             alt="O livro Nem Tudo São Girassóis em pé, mostrando a capa com o palhaço segurando um girassol e a lombada com o título">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Capim pintado à mão (recortado da contracapa) na largura toda do hero -->
+  <div class="hero-grass" aria-hidden="true"></div>
+</section>
+
+<!-- ================================================================
+     2. PRODUTOS (galeria + card do livro + diferenciais)
+     ================================================================ -->
+<section class="section section--surface" id="produtos" aria-labelledby="produtos-titulo">
+  <!-- Linha do chão dourada, bem na divisão entre o hero e esta seção -->
+  <svg class="hero-ground" viewBox="0 0 600 22" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M6 10C90 6 170 13 260 9S430 6 520 10 590 9 594 9" vector-effect="non-scaling-stroke" stroke-width="5"/>
+    <path d="M70 16C170 14 280 17 380 15S480 16 530 16" vector-effect="non-scaling-stroke" stroke-width="2.4" opacity=".7"/>
+  </svg>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <svg class="brush" aria-hidden="true"><use href="#i-brush"/></svg>
+      <h2 id="produtos-titulo">O livro, de <span class="em">perto</span></h2>
+      <p>A capa e a contracapa, como vão chegar às suas mãos.</p>
+    </div>
+
+    <div class="product-grid">
+      <!-- Galeria -->
+      <div class="gallery reveal" role="region" aria-roledescription="carrossel" aria-label="Fotos do livro">
+        <div class="gallery-stage" id="gallery-stage">
+          <!-- Mockups gerados a partir da capa finalizada (pasta img/). TODO: trocar por fotos reais do livro impresso quando houver -->
+          <figure class="slide is-active" aria-roledescription="slide" aria-label="1 de 2">
+            <img src="img/livro-capa.jpg" width="1200" height="1500" alt="Capa do livro: o palhaço de camisa vermelha segura um girassol em meio ao capim, sob o título Nem Tudo São Girassóis e o nome J. V. Ramos">
+          </figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="2 de 2">
+            <img src="img/livro-contracapa.jpg" width="1200" height="1500" loading="lazy" alt="Contracapa do livro com a sinopse, o selo da editora e a classificação +14, sobre o mesmo céu estrelado e capim pintado">
+          </figure>
+        </div>
+        <div class="gallery-controls">
+          <p class="gallery-count" aria-live="polite"><b data-current>01</b> / <span data-total>02</span></p>
+          <div class="gallery-arrows">
+            <button type="button" data-prev aria-label="Imagem anterior"><svg width="20" height="20" style="transform:scaleX(-1)" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="button" data-next aria-label="Próxima imagem"><svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <ul class="thumbs" aria-label="Miniaturas"></ul>
+      </div>
+
+      <!-- Card do livro -->
+      <article class="book-card reveal" aria-labelledby="card-titulo">
+        <ul class="tags"><li>Poesia</li><li>Lançamento</li></ul>
+        <h3 id="card-titulo">Nem Tudo São Girassóis</h3>
+        <p class="author">Confissões Poéticas de um Trovador · J. V. Ramos</p>
+        <p class="tagline">Para quem já cansou de fingir que está tudo bem.</p>
+        <!-- TODO: preço final -->
+        <p class="price">R$ 00,00 <span class="todo">TODO: preço</span></p>
+        <a class="btn btn--primary" data-buy href="#">
+          Comprar na Editora Flyve <svg aria-hidden="true"><use href="#i-external"/></svg>
+          <span class="visually-hidden">(abre em nova aba)</span>
+        </a>
+        <p class="buy-note">Você será direcionado para a página do livro no site da editora.</p>
+
+        <div class="book-details">
+          <h4>Sinopse</h4>
+          <!-- TODO: sinopse oficial -->
+          <p><span class="todo">TODO: sinopse oficial do livro (60 a 100 palavras).</span></p>
+          <dl class="specs">
+            <div><dt>Autor</dt><dd>J. V. Ramos</dd></div>
+            <div><dt>Editora</dt><dd>Flyve</dd></div>
+            <div><dt>Gênero</dt><dd>Poesia e micropoemas</dd></div>
+            <div><dt>Classificação</dt><dd>+14</dd></div>
+            <div><dt>Organização</dt><dd>Estações do ano</dd></div>
+            <!-- TODO: páginas, ISBN, formato -->
+            <div><dt>Páginas</dt><dd><span class="todo">TODO</span></dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+
+    <!-- Diferenciais -->
+    <div class="why">
+      <div class="section-head reveal">
+        <h2>Por que ler <span class="em">agora</span></h2>
+      </div>
+      <ul class="why-list">
+        <li class="reveal">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 28c6-12 14-18 22-20M10 18c4-2 8-2 12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><h3>Poemas e micropoemas</h3><p>Textos longos para ficar e versos breves para levar no bolso. Cada página respeita o tempo de quem lê.</p></div>
+        </li>
+        <li class="reveal">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 7v22M7 18h22" stroke="currentColor" stroke-width="1.5" opacity=".7"/></svg>
+          <div><h3>Um ano em quatro estações</h3><p>Primavera, verão, outono e inverno organizam o livro como um ciclo de perdas, recomeços e floradas tardias.</p></div>
+        </li>
+        <li class="reveal">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 30s-11-7-11-15a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 8-11 15-11 15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div><h3>Voz autista, sem filtro</h3><p>Uma escrita honesta sobre sentir demais, perceber o mundo de outro jeito e recusar a positividade forçada.</p></div>
+        </li>
+        <li class="reveal">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M19 4l-8 15h7l-3 13 10-17h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div><h3>O trovador e o Palhaço Cara de Raio</h3><p>Um alter ego que tropeça, ri de si e segura um girassol no meio da noite. Circo e poesia no mesmo picadeiro.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     3. SOBRE O AUTOR
+     ================================================================ -->
+<section class="section" id="sobre" aria-labelledby="sobre-titulo">
+  <div class="wrap about-grid">
+    <figure class="portrait reveal">
+      <div class="portrait-frame">
+        <!-- Foto editável pelo painel (Pages CMS → Sobre o autor) -->
+        <img id="autor-foto" src="img/uploads/jv-ramos.jpeg" width="760" height="950" loading="lazy" alt="Retrato de J. V. Ramos">
+      </div>
+      <figcaption id="autor-legenda">J. V. Ramos, Goiânia</figcaption>
+    </figure>
+
+    <div class="about-text reveal">
+      <svg class="brush" aria-hidden="true"><use href="#i-brush"/></svg>
+      <h2 id="sobre-titulo">João Victor Ramos de <span class="em">Oliveira</span></h2>
+      <p class="about-role">Escritor, poeta e comunicador.</p>
+      <!-- Bio editável pelo painel (Pages CMS → Sobre o autor); fica oculta enquanto estiver vazia -->
+      <div class="about-bio" id="autor-bio" hidden></div>
+      <ul class="socials" aria-label="Redes sociais">
+        <!-- TODO: substituir "#" pelos links reais de @trovadorjv -->
+        <li><a href="#" aria-label="Instagram @trovadorjv"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+        <li><a href="#" aria-label="X (Twitter) @trovadorjv"><svg aria-hidden="true"><use href="#i-x"/></svg></a></li>
+        <li><a href="#" aria-label="TikTok @trovadorjv"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+        <li><a href="#" aria-label="Substack @trovadorjv"><svg aria-hidden="true"><use href="#i-substack"/></svg></a></li>
+        <li><a href="#" aria-label="Facebook @trovadorjv"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+      </ul>
+      <p class="handle">@trovadorjv em todas as redes</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     4. PORTFÓLIO (trechos por estação)
+     ================================================================ -->
+<section class="section section--surface" id="portfolio" aria-labelledby="portfolio-titulo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <svg class="brush" aria-hidden="true"><use href="#i-brush"/></svg>
+      <h2 id="portfolio-titulo">Trechos para ler <span class="em">devagar</span></h2>
+      <p>Um trecho de cada estação do livro.</p>
+    </div>
+
+    <div class="season-tabs" role="tablist" aria-label="Estações do ano">
+      <button role="tab" id="tab-verao" aria-controls="panel-verao" aria-selected="true">Verão</button>
+      <button role="tab" id="tab-outono" aria-controls="panel-outono" aria-selected="false" tabindex="-1">Outono</button>
+      <button role="tab" id="tab-inverno" aria-controls="panel-inverno" aria-selected="false" tabindex="-1">Inverno</button>
+      <button role="tab" id="tab-primavera" aria-controls="panel-primavera" aria-selected="false" tabindex="-1">Primavera</button>
+    </div>
+
+    <!-- Trechos enviados pelo autor; a abertura de cada estação é o nome do capítulo -->
+    <div role="tabpanel" id="panel-verao" aria-labelledby="tab-verao" tabindex="0">
+      <p class="season-intro"><span class="chapter-num">Capítulo I</span> <span class="chapter-name">Eu lírico em um único verão</span></p>
+      <div class="poems">
+        <figure class="poem"><h3>Saudação</h3><p class="verse">Bom dia, meus condenados
+Caçadores de Quimeras
+Quantas panteras ingratas
+Já enterraram hoje?</p><footer>J. V. Ramos, o Trovador</footer></figure>
+      </div>
+    </div>
+    <div role="tabpanel" id="panel-outono" aria-labelledby="tab-outono" tabindex="0" hidden>
+      <p class="season-intro"><span class="chapter-num">Capítulo II</span> <span class="chapter-name">Outono seco no Purgatório</span></p>
+      <div class="poems">
+        <figure class="poem"><h3>Quando o lazer se torna dever</h3><p class="verse verse--prose">a necessidade compulsiva de memorizar, no mínimo, a quase totalidade de tudo o que consumo nas mídias da minha preferência, como forma de aumentar meu repertório e ter o que falar com os amigos e colegas.</p><footer>J. V. Ramos, o Trovador</footer></figure>
+      </div>
+    </div>
+    <div role="tabpanel" id="panel-inverno" aria-labelledby="tab-inverno" tabindex="0" hidden>
+      <p class="season-intro"><span class="chapter-num">Capítulo III</span> <span class="chapter-name">O inverno é gelado. O Inferno, também.</span></p>
+      <div class="poems">
+        <figure class="poem"><h3>Besta-fera</h3><p class="verse">Alimenta, mas vigia
+Vigia essa besta-fera
+Quimera camaleônica
+Dragão fedido, bafo de enxofre
+Risada orgástica, sinfônica.
+Vigiai, vigiai, vigiai a vossa fera.
+Porque a fera é você
+E é você quem doma ela.</p><footer>J. V. Ramos, o Trovador</footer></figure>
+      </div>
+    </div>
+    <div role="tabpanel" id="panel-primavera" aria-labelledby="tab-primavera" tabindex="0" hidden>
+      <p class="season-intro"><span class="chapter-num">Capítulo IV</span> <span class="chapter-name">Florida primavera celestial</span></p>
+      <div class="poems">
+        <figure class="poem"><h3>Polaridade</h3><p class="verse">Pensava eu ser uma farsa
+Ontologicamente impostor
+Lamentação de mascarado
+Amante único do meu melhor lado
+Risadas internas, acalento
+Impetuoso enigma de óbvia resolução
+Dei substância a duas forças atrevidas
+Algozes do observador
+Desarmado e sem visor
+Em polos opostos da vida</p><footer>J. V. Ramos, o Trovador</footer></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     5. CONTATO
+     ================================================================ -->
+<section class="section" id="contato" aria-labelledby="contato-titulo">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <svg class="brush" aria-hidden="true"><use href="#i-brush"/></svg>
+      <h2 id="contato-titulo" style="font-size:var(--step-2)">Vamos <span class="em">conversar</span></h2>
+      <p style="margin-top:1rem">Convites para eventos, entrevistas, escolas, saraus ou só uma mensagem sobre algum poema. Respondo pelo e-mail.</p>
+      <p><a href="mailto:jvramos2309@gmail.com">jvramos2309@gmail.com</a></p>
+      <p>Goiânia, GO</p>
+    </div>
+
+    <!-- TODO: confirmar o e-mail no FormSubmit no primeiro envio (ou trocar por endpoint do Formspree em FORM_ENDPOINT) -->
+    <form class="form reveal" id="contact-form" action="https://formsubmit.co/jvramos2309@gmail.com" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="Nova mensagem pelo site · Nem Tudo São Girassóis">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="field">
+        <label for="f-nome">Nome</label>
+        <input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome">
+        <p class="field-error" id="e-nome" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">E-mail</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+        <p class="field-error" id="e-email" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-msg">Mensagem</label>
+        <textarea id="f-msg" name="mensagem" required minlength="10" aria-describedby="e-msg"></textarea>
+        <p class="field-error" id="e-msg" aria-live="polite"></p>
+      </div>
+      <div>
+        <button class="btn btn--primary" type="submit">Enviar mensagem</button>
+      </div>
+      <p class="form-status" id="form-status" role="status" tabindex="-1"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ================================================================
+     6. DEPOIMENTOS
+     ================================================================ -->
+<section class="section section--surface" id="depoimentos" aria-label="Depoimentos">
+  <div class="wrap">
+    <!-- Depoimentos editáveis pelo painel (Pages CMS → Depoimentos) -->
+    <div class="section-head reveal" id="depo-head" hidden>
+      <svg class="brush" aria-hidden="true"><use href="#i-brush"/></svg>
+      <h2 id="depo-titulo">O que os leitores <span class="em">sentiram</span></h2>
+    </div>
+
+    <!-- Aparece enquanto não houver depoimentos -->
+    <figure class="quote-block reveal" id="depo-vazio">
+      <svg class="quote-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40c0-12 6-22 18-26l2 5c-6 3-9 8-9 13h7v14H10zM36 40c0-12 6-22 18-26l2 5c-6 3-9 8-9 13h7v14H36z" fill="currentColor"/></svg>
+      <blockquote><p>Os primeiros leitores ainda estão virando as páginas. As palavras deles chegam aqui em breve.</p></blockquote>
+      <figcaption>Depoimentos em breve</figcaption>
+    </figure>
+
+    <ul class="depo-lista" id="depo-lista" aria-labelledby="depo-titulo" hidden></ul>
+
+    <!-- Avatar padrão para depoimentos sem foto -->
+    <template id="avatar-padrao">
+      <svg class="depo-avatar-padrao" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="32" class="av-fundo"/>
+        <circle cx="32" cy="25" r="11" class="av-figura"/>
+        <path d="M11 55c3-11 11-17 21-17s18 6 21 17" class="av-figura"/>
+      </svg>
+    </template>
+  </div>
+</section>
+
+<!-- ================================================================
+     CTA FINAL
+     ================================================================ -->
+<section class="section cta" aria-labelledby="cta-titulo">
+  <div class="wrap reveal">
+    <svg aria-hidden="true" width="56" height="56" style="margin:0 auto 1.2rem"><use href="#i-sunflower"/></svg>
+    <h2 id="cta-titulo">Toda noite guarda um <span class="em">girassol</span></h2>
+    <p>A pré-venda de “Nem Tudo São Girassóis” abre em 7 de dezembro, pela Editora Flyve.</p>
+    <div class="countdown" data-countdown>
+      <p class="countdown-label">Faltam</p>
+      <div class="countdown-grid" role="timer" aria-live="off">
+        <div class="cd-unit"><b data-d>00</b><span>dias</span></div>
+        <div class="cd-unit"><b data-h>00</b><span>horas</span></div>
+        <div class="cd-unit"><b data-m>00</b><span>min</span></div>
+        <div class="cd-unit"><b data-s>00</b><span>seg</span></div>
+      </div>
+    </div>
+    <a class="btn btn--primary" data-buy href="#">
+      Garantir meu exemplar <svg aria-hidden="true"><use href="#i-external"/></svg>
+      <span class="visually-hidden">(abre o site da Editora Flyve em nova aba)</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- ================================================================
+     RODAPÉ
+     ================================================================ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#i-sunflower"/></svg>J. V. Ramos</a>
+        <p style="margin-top:.8rem">Escritor, poeta e comunicador. Goiânia, GO.</p>
+        <p><a href="mailto:jvramos2309@gmail.com">jvramos2309@gmail.com</a></p>
+        <ul class="socials" aria-label="Redes sociais (rodapé)">
+          <!-- TODO: links reais -->
+          <li><a href="#" aria-label="Instagram @trovadorjv"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="#" aria-label="X (Twitter) @trovadorjv"><svg aria-hidden="true"><use href="#i-x"/></svg></a></li>
+          <li><a href="#" aria-label="TikTok @trovadorjv"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+          <li><a href="#" aria-label="Substack @trovadorjv"><svg aria-hidden="true"><use href="#i-substack"/></svg></a></li>
+          <li><a href="#" aria-label="Facebook @trovadorjv"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+        </ul>
+      </div>
+      <nav aria-label="Rodapé">
+        <h2>Navegar</h2>
+        <ul class="footer-nav">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p style="margin:0">© <span id="year">2026</span> J. V. Ramos · @trovadorjv</p>
+      <div class="footer-legal">
+        <!-- TODO: página de política de privacidade -->
+        <a href="#">Privacidade</a>
+        <button type="button" id="cookie-prefs">Preferências de cookies</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Banner de cookies -->
+<div class="cookie" id="cookie" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+  <p id="cookie-title" style="font-family:var(--font-display);font-size:var(--step-1);margin-bottom:.3rem">Cookies</p>
+  <p id="cookie-desc">Usamos o Google Analytics só para entender quantas pessoas visitam o site. Ele só é ativado se você aceitar.</p>
+  <div class="cookie-actions">
+    <button class="btn btn--primary btn--small" type="button" data-consent="granted">Aceitar</button>
+    <button class="btn btn--ghost btn--small" type="button" data-consent="denied">Recusar</button>
+  </div>
+</div>
+
+<!-- Configuração (BUY_URL, LAUNCH_DATE, GA_ID...) fica no topo de script.js -->
+<script is:inline src="script.js" defer></script>
+</body>
+</html>
