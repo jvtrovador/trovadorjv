@@ -1,0 +1,60 @@
+# Painel de edição: Nem Tudo São Girassóis (Pages CMS)
+# Acesso: https://app.pagescms.org  ·  Documentação: https://pagescms.org/docs/
+
+# Onde ficam as fotos enviadas pelo painel
+media:
+  input: img/uploads
+  output: /img/uploads
+
+content:
+  - name: autor
+    label: Sobre o autor
+    type: file
+    path: content/autor.json
+    format: json
+    fields:
+      - name: foto
+        label: Foto do autor
+        type: image
+        required: true
+        description: "Foto vertical (retrato), com o rosto na parte de cima. Ideal: 760 × 950 px ou maior."
+      - name: legenda
+        label: Legenda da foto
+        type: string
+        description: "Texto curto embaixo da foto. Ex.: J. V. Ramos, Goiânia"
+      - name: bio
+        label: Bio
+        type: text
+        description: "Até 150 palavras. Deixe uma linha em branco para começar um novo parágrafo. Vazia, a bio não aparece no site."
+
+  - name: depoimentos
+    label: Depoimentos
+    type: file
+    path: content/depoimentos.json
+    format: json
+    fields:
+      - name: lista
+        label: Depoimentos
+        type: object
+        description: "Sem nenhum depoimento, o site mostra a frase 'Depoimentos em breve'. Publique só com a autorização de quem escreveu."
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.nome}"
+        fields:
+          - name: nome
+            label: Nome
+            type: string
+            required: true
+          - name: contexto
+            label: Quem é (opcional)
+            type: string
+            description: "Ex.: leitora de São Paulo, professora, poeta"
+          - name: texto
+            label: Depoimento
+            type: text
+            required: true
+          - name: foto
+            label: Foto (opcional)
+            type: image
+            description: "Foto quadrada do rosto. Sem foto, aparece um avatar padrão."
