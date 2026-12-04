@@ -273,8 +273,7 @@ const FORM_ENDPOINT = "https://formsubmit.co/ajax/jvramos2309@gmail.com"; // TOD
     const foto = safeSrc(d.foto);
     if (foto) $("#autor-foto").src = foto;
     if (d.legenda) $("#autor-legenda").textContent = d.legenda;
-    const bio = $("#autor-bio");
-    if (d.bio && String(d.bio).trim()) { paragraphs(bio, d.bio); bio.hidden = false; }
+    // A bio fica no index.html (não vem mais do painel)
   }).catch(() => { /* sem o arquivo, fica o conteúdo padrão da página */ });
 
   getJSON("content/depoimentos.json").then(d => {

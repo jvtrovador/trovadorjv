@@ -22,10 +22,6 @@ content:
         label: Legenda da foto
         type: string
         description: "Texto curto embaixo da foto. Ex.: J. V. Ramos, Goiânia"
-      - name: bio
-        label: Bio
-        type: text
-        description: "Até 150 palavras. Deixe uma linha em branco para começar um novo parágrafo. Vazia, a bio não aparece no site."
 
   - name: depoimentos
     label: Depoimentos

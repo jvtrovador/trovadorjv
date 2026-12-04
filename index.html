@@ -105,8 +105,7 @@
     </nav>
 
     <div class="header-tools">
-      <!-- TODO: link real do Instagram -->
-      <a class="icon-btn hide-sm" href="#" aria-label="Instagram de J. V. Ramos (@trovadorjv)"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+            <a class="icon-btn hide-sm" href="https://www.instagram.com/trovadorjv/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de J. V. Ramos (@trovadorjv) (abre em nova aba)"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
       <button class="icon-btn theme-toggle" type="button" aria-label="Alternar tema claro e escuro">
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sunflower"/></svg>
@@ -204,6 +203,20 @@
           </div>
         </div>
         <ul class="thumbs" aria-label="Miniaturas"></ul>
+
+        <!-- Detalhes do livro (abaixo da galeria) -->
+        <div class="book-specs">
+          <h4>Detalhes do livro</h4>
+          <dl class="specs">
+            <div><dt>Autor</dt><dd>J. V. Ramos</dd></div>
+            <div><dt>Editora</dt><dd>Flyve</dd></div>
+            <div><dt>Gênero</dt><dd>Poesia e micropoemas</dd></div>
+            <div><dt>Classificação</dt><dd>+14</dd></div>
+            <div><dt>Organização</dt><dd>Estações do ano</dd></div>
+            <!-- TODO: páginas, ISBN, formato -->
+            <div><dt>Páginas</dt><dd><span class="todo">TODO</span></dd></div>
+          </dl>
+        </div>
       </div>
 
       <!-- Card do livro -->
@@ -222,17 +235,11 @@
 
         <div class="book-details">
           <h4>Sinopse</h4>
-          <!-- TODO: sinopse oficial -->
-          <p><span class="todo">TODO: sinopse oficial do livro (60 a 100 palavras).</span></p>
-          <dl class="specs">
-            <div><dt>Autor</dt><dd>J. V. Ramos</dd></div>
-            <div><dt>Editora</dt><dd>Flyve</dd></div>
-            <div><dt>Gênero</dt><dd>Poesia e micropoemas</dd></div>
-            <div><dt>Classificação</dt><dd>+14</dd></div>
-            <div><dt>Organização</dt><dd>Estações do ano</dd></div>
-            <!-- TODO: páginas, ISBN, formato -->
-            <div><dt>Páginas</dt><dd><span class="todo">TODO</span></dd></div>
-          </dl>
+          <!-- Sinopse oficial (texto da contracapa) -->
+          <div class="sinopse">
+            <p>Uma coletânea de textos, poemas e micropoemas em que o eu lírico, autodenominado um trovador autista que não aprendeu a tocar alaúde, usa sua métrica para abordar questões do cotidiano e críticas sociais contundentes. Com um toque épico e aventureiro, e também depreciativo de vez em quando, Nem Tudo São Girassóis é o desabafo literário mais honesto possível a respeito de si mesmo e do mundo que o cerca.</p>
+            <p>Junto a seu alter ego, o Palhaço Cara de Raio — persona com quem não costuma ter uma relação pacífica, mas que, inevitavelmente, o ajuda em momentos de revolta e bloqueio criativo —, ambos elaboram em suas jornadas, um trabalho extenso sobre a vida e a morte. Em pleno alinhamento com as estações do ano, eles concluem o quase inevitável: o pior dilema é sempre o próximo, após a resolução do anterior.</p>
+          </div>
         </div>
       </article>
     </div>
@@ -271,7 +278,7 @@
   <div class="wrap about-grid">
     <figure class="portrait reveal">
       <div class="portrait-frame">
-        <!-- Foto editável pelo painel (Pages CMS → Sobre o autor) -->
+        <!-- Foto e legenda editáveis pelo painel (Pages CMS → Sobre o autor) -->
         <img id="autor-foto" src="img/uploads/jv-ramos.jpeg" width="760" height="950" loading="lazy" alt="Retrato de J. V. Ramos">
       </div>
       <figcaption id="autor-legenda">J. V. Ramos, Goiânia</figcaption>
@@ -281,15 +288,18 @@
       <svg class="brush" aria-hidden="true"><use href="#i-brush"/></svg>
       <h2 id="sobre-titulo">João Victor Ramos de <span class="em">Oliveira</span></h2>
       <p class="about-role">Escritor, poeta e comunicador.</p>
-      <!-- Bio editável pelo painel (Pages CMS → Sobre o autor); fica oculta enquanto estiver vazia -->
-      <div class="about-bio" id="autor-bio" hidden></div>
+      <!-- BIO: edite direto aqui no código (texto da orelha do livro). Cada parágrafo fica entre <p> e </p>. -->
+      <div class="about-bio" id="autor-bio">
+        <p>J. V. Ramos, iniciais de João Victor, natural do Rio de Janeiro e morando em Goiânia, autista diagnosticado aos 17 anos e também TDAH, escreveu seus primeiros poemas nesse mesmo período, inspirando-se em batalhas de poesia que passou a acompanhar pelo YouTube, partindo da premissa que, se eles conseguiam descrever suas realidades com tamanha precisão, também poderia fazê-lo. Desde então, nunca mais parou.</p>
+        <p>Compõe orgulhosamente a segunda geração do podcast Introvertendo - Autismo por Autistas, com produção da associação NAIA Autismo. Apreciador de boas histórias de fantasia e magia, sempre gostou de contá-las ou fazer parte das mesmas, refugiando-se em jogatinas de RPG com amigos próximos.</p>
+        <p>Fã de animes, <em>World of Warcraft</em> e adjacentes, considera-se também um “aspirante a nerd”, indigno da alcunha que muitos um dia rejeitaram, forma simbólica de retratar que está sempre aberto a aprendizados novos e cativantes.</p>
+      </div>
       <ul class="socials" aria-label="Redes sociais">
-        <!-- TODO: substituir "#" pelos links reais de @trovadorjv -->
-        <li><a href="#" aria-label="Instagram @trovadorjv"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
-        <li><a href="#" aria-label="X (Twitter) @trovadorjv"><svg aria-hidden="true"><use href="#i-x"/></svg></a></li>
-        <li><a href="#" aria-label="TikTok @trovadorjv"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
-        <li><a href="#" aria-label="Substack @trovadorjv"><svg aria-hidden="true"><use href="#i-substack"/></svg></a></li>
-        <li><a href="#" aria-label="Facebook @trovadorjv"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+        <li><a href="https://www.instagram.com/trovadorjv/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @trovadorjv (abre em nova aba)"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+        <li><a href="https://x.com/trovadorjv" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) @trovadorjv (abre em nova aba)"><svg aria-hidden="true"><use href="#i-x"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@trovadorjv" target="_blank" rel="noopener noreferrer" aria-label="TikTok @trovadorjv (abre em nova aba)"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+        <li><a href="https://substack.com/@trovadorjv" target="_blank" rel="noopener noreferrer" aria-label="Substack @trovadorjv (abre em nova aba)"><svg aria-hidden="true"><use href="#i-substack"/></svg></a></li>
+        <li><a href="https://www.facebook.com/trovadorjv" target="_blank" rel="noopener noreferrer" aria-label="Facebook @trovadorjv (abre em nova aba)"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
       </ul>
       <p class="handle">@trovadorjv em todas as redes</p>
     </div>
@@ -472,12 +482,11 @@ Em polos opostos da vida</p><footer>J. V. Ramos, o Trovador</footer></figure>
         <p style="margin-top:.8rem">Escritor, poeta e comunicador. Goiânia, GO.</p>
         <p><a href="mailto:jvramos2309@gmail.com">jvramos2309@gmail.com</a></p>
         <ul class="socials" aria-label="Redes sociais (rodapé)">
-          <!-- TODO: links reais -->
-          <li><a href="#" aria-label="Instagram @trovadorjv"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
-          <li><a href="#" aria-label="X (Twitter) @trovadorjv"><svg aria-hidden="true"><use href="#i-x"/></svg></a></li>
-          <li><a href="#" aria-label="TikTok @trovadorjv"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
-          <li><a href="#" aria-label="Substack @trovadorjv"><svg aria-hidden="true"><use href="#i-substack"/></svg></a></li>
-          <li><a href="#" aria-label="Facebook @trovadorjv"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+          <li><a href="https://www.instagram.com/trovadorjv/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @trovadorjv (abre em nova aba)"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="https://x.com/trovadorjv" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) @trovadorjv (abre em nova aba)"><svg aria-hidden="true"><use href="#i-x"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@trovadorjv" target="_blank" rel="noopener noreferrer" aria-label="TikTok @trovadorjv (abre em nova aba)"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+          <li><a href="https://substack.com/@trovadorjv" target="_blank" rel="noopener noreferrer" aria-label="Substack @trovadorjv (abre em nova aba)"><svg aria-hidden="true"><use href="#i-substack"/></svg></a></li>
+          <li><a href="https://www.facebook.com/trovadorjv" target="_blank" rel="noopener noreferrer" aria-label="Facebook @trovadorjv (abre em nova aba)"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
         </ul>
       </div>
       <nav aria-label="Rodapé">
