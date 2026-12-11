@@ -1,7 +1,7 @@
 /* =====================================================================
    CONFIGURAÇÃO (preencha os TODOs)
    ===================================================================== */
-const BUY_URL       = "https://flyve.com.br/";               // TODO: link exato da página do livro (a contracapa indica flyve.com.br)
+const BUY_URL       = "https://flyve.com.br/1537/nem-tudo-sao-girassois";// TODO: link exato da página do livro (a contracapa indica flyve.com.br)
 const LAUNCH_DATE   = "2026-12-07T00:00:00-03:00";          // pré-venda (America/Sao_Paulo)
 const GA_ID         = "G-XXXXXXXXXX";                       // TODO: ID do Google Analytics 4
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/jvramos2309@gmail.com"; // TODO: confirmar no FormSubmit ou trocar por https://formspree.io/f/SEU_ID
